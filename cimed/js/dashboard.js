@@ -356,7 +356,7 @@ $(document).ready(function () {
         try {
             var parsed = JSON.parse(val);
             if (Array.isArray(parsed)) return parsed;
-        } catch (e) {}
+        } catch (e) { }
         return val.trim() ? [val.trim()] : [];
     }
 
@@ -409,10 +409,6 @@ $(document).ready(function () {
             $('#casePacPeso').val(paciente.peso || '');
             $('#casePacAltura').val(paciente.altura || '');
             $('#casePacEnfermedades').val(paciente.enfermedades || '');
-            $('#casePacTel').val(paciente.telefono || '');
-            $('#casePacCorreo').val(paciente.correo_paciente || '');
-            $('#casePacEmergNombre').val(paciente.contacto_emergencia_nombre || '');
-            $('#casePacEmergTel').val(paciente.contacto_emergencia_telefono || '');
             padecimientosList = parsePadecimientos(paciente.padecimiento || '');
             renderPadecimientosList();
             calcularIMC();
@@ -426,7 +422,6 @@ $(document).ready(function () {
 
         $('#caseNotasClinicas').val(caso.notas_clinicas || '');
 
-        // Cargar estudios y maniobras
         estudiosList = archivos || [];
         renderEstudiosList();
         maniobrasList = videos || [];
@@ -446,10 +441,6 @@ $(document).ready(function () {
         padecimientosList = [];
         renderPadecimientosList();
         $('#casePacEnfermedades').val('');
-        $('#casePacTel').val('');
-        $('#casePacCorreo').val('');
-        $('#casePacEmergNombre').val('');
-        $('#casePacEmergTel').val('');
         estudiosList = [];
         renderEstudiosList();
         maniobrasList = [];
@@ -470,7 +461,6 @@ $(document).ready(function () {
 
     $('#casePacPeso, #casePacAltura').on('input', calcularIMC);
 
-    // Manejo de archivos de estudios
     $('#caseEstudioFile').on('change', function (e) {
         var files = e.target.files;
         var $btn = $(this);
@@ -528,7 +518,6 @@ $(document).ready(function () {
         });
     }
 
-    // Manejo de videos de maniobras
     $('#caseManiobraFile').on('change', function (e) {
         var files = e.target.files;
         var $btn = $(this);
@@ -688,11 +677,7 @@ $(document).ready(function () {
                 peso: parseFloat($('#casePacPeso').val()) || 0,
                 altura: parseFloat($('#casePacAltura').val()) || 0,
                 padecimiento: JSON.stringify(padecimientosList),
-                enfermedades: $('#casePacEnfermedades').val().trim(),
-                telefono: $('#casePacTel').val().trim(),
-                correo_paciente: $('#casePacCorreo').val().trim(),
-                contacto_emergencia_nombre: $('#casePacEmergNombre').val().trim(),
-                contacto_emergencia_telefono: $('#casePacEmergTel').val().trim()
+                enfermedades: $('#casePacEnfermedades').val().trim()
             },
             signos: window.VitalsControls ? window.VitalsControls.getVitals() : {
                 FR: 16, FC: 75, CO2: 38, TA: '120/80', Temperatura: 37.0, SAT: 98, ritmo: 'sinusal'

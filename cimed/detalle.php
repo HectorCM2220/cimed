@@ -29,7 +29,6 @@ if (!$caseId) {
 </head>
 <body>
     <div class="app-layout">
-        <!-- Side Panel -->
         <aside class="side-panel" id="sidePanel">
             <div class="side-panel-header">
                 <h2 class="side-brand">CI<span class="brand-accent">MED</span></h2>
@@ -81,7 +80,6 @@ if (!$caseId) {
             </nav>
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
             <header class="top-bar">
                 <button class="btn-open-panel" id="btnOpenPanel"><svg width="20" height="16" viewBox="0 0 20 16" fill="none"><rect y="0" width="20" height="2" rx="1" fill="currentColor"/><rect y="7" width="20" height="2" rx="1" fill="currentColor"/><rect y="14" width="20" height="2" rx="1" fill="currentColor"/></svg></button>
@@ -106,13 +104,11 @@ if (!$caseId) {
             </header>
 
             <div class="content-area detalle-content" id="detalleContent">
-                <!-- Se llena dinámicamente -->
                 <div class="loading-state">Cargando caso...</div>
             </div>
         </main>
     </div>
 
-    <!-- Modal: Editar Paciente -->
     <div class="modal-overlay" id="modalPaciente">
         <div class="modal-box modal-box-lg">
             <div class="modal-header">
@@ -190,36 +186,6 @@ if (!$caseId) {
                 <div class="form-group">
                     <label class="form-label-custom">Antecedentes personales</label>
                     <textarea id="pEnfermedades" class="form-control-custom" rows="2"></textarea>
-                </div>
-
-                <h4 class="section-subtitle">Datos de Contacto</h4>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label-custom">Tel&eacute;fono del paciente</label>
-                            <input type="tel" id="pTel" class="form-control-custom" />
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label-custom">Correo del paciente</label>
-                            <input type="email" id="pCorreo" class="form-control-custom" />
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label-custom">Contacto de emergencia (nombre)</label>
-                            <input type="text" id="pEmergNombre" class="form-control-custom" />
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="form-label-custom">Contacto de emergencia (tel&eacute;fono)</label>
-                            <input type="tel" id="pEmergTel" class="form-control-custom" />
-                        </div>
-                    </div>
                 </div>
 
                 <h4 class="section-subtitle">Signos Vitales</h4>

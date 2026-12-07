@@ -13,7 +13,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
 $userId = $_SESSION['user_id'] ?? null;
 $casoAccesoId = $_SESSION['caso_acceso_id'] ?? null;
 
-// Asegurar columna CO2 en signos_pacientes (SQLite)
 try {
     $colsSignos = $db->query("PRAGMA table_info(signos_pacientes)")->fetchAll(PDO::FETCH_ASSOC);
     $colNamesSignos = array_column($colsSignos, 'name');
@@ -180,13 +179,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pAltura = floatval($paciente['altura'] ?? 0);
             $pPadecimiento = trim($paciente['padecimiento'] ?? '');
             $pEnfermedades = trim($paciente['enfermedades'] ?? '');
-            $pTel = trim($paciente['telefono'] ?? '');
-            $pCorreo = trim($paciente['correo_paciente'] ?? '');
-            $pEmergNombre = trim($paciente['contacto_emergencia_nombre'] ?? '');
-            $pEmergTel = trim($paciente['contacto_emergencia_telefono'] ?? '');
 
-            $stmt = $db->prepare("INSERT INTO pacientes (nombre, sexo, edad, peso, altura, padecimiento, enfermedades, telefono, correo_paciente, contacto_emergencia_nombre, contacto_emergencia_telefono, id_caso) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-            $stmt->execute([$pNombre, $pSexo, $pEdad, $pPeso, $pAltura, $pPadecimiento, $pEnfermedades, $pTel, $pCorreo, $pEmergNombre, $pEmergTel, $caseId]);
+            $stmt = $db->prepare("INSERT INTO pacientes (nombre, sexo, edad, peso, altura, padecimiento, enfermedades, id_caso) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$pNombre, $pSexo, $pEdad, $pPeso, $pAltura, $pPadecimiento, $pEnfermedades, $caseId]);
             $pacienteId = $db->lastInsertId();
 
             $signos = $data['signos'] ?? null;
@@ -272,13 +267,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
             $pAltura = floatval($paciente['altura'] ?? 0);
             $pPadecimiento = trim($paciente['padecimiento'] ?? '');
             $pEnfermedades = trim($paciente['enfermedades'] ?? '');
-            $pTel = trim($paciente['telefono'] ?? '');
-            $pCorreo = trim($paciente['correo_paciente'] ?? '');
-            $pEmergNombre = trim($paciente['contacto_emergencia_nombre'] ?? '');
-            $pEmergTel = trim($paciente['contacto_emergencia_telefono'] ?? '');
 
-            $stmt = $db->prepare("INSERT INTO pacientes (nombre, sexo, edad, peso, altura, padecimiento, enfermedades, telefono, correo_paciente, contacto_emergencia_nombre, contacto_emergencia_telefono, id_caso) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-            $stmt->execute([$pNombre, $pSexo, $pEdad, $pPeso, $pAltura, $pPadecimiento, $pEnfermedades, $pTel, $pCorreo, $pEmergNombre, $pEmergTel, $id]);
+            $stmt = $db->prepare("INSERT INTO pacientes (nombre, sexo, edad, peso, altura, padecimiento, enfermedades, id_caso) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$pNombre, $pSexo, $pEdad, $pPeso, $pAltura, $pPadecimiento, $pEnfermedades, $id]);
             $pacienteId = $db->lastInsertId();
 
             $signos = $data['signos'] ?? null;

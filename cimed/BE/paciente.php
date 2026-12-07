@@ -51,13 +51,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $altura = floatval($paciente['altura'] ?? 0);
         $padecimiento = trim($paciente['padecimiento'] ?? '');
         $enfermedades = trim($paciente['enfermedades'] ?? '');
-        $telefono = trim($paciente['telefono'] ?? '');
-        $correoPaciente = trim($paciente['correo_paciente'] ?? '');
-        $emergNombre = trim($paciente['contacto_emergencia_nombre'] ?? '');
-        $emergTel = trim($paciente['contacto_emergencia_telefono'] ?? '');
 
-        $stmt = $db->prepare("INSERT INTO pacientes (nombre, sexo, edad, peso, altura, padecimiento, enfermedades, telefono, correo_paciente, contacto_emergencia_nombre, contacto_emergencia_telefono, id_caso) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$nombre, $sexo, $edad, $peso, $altura, $padecimiento, $enfermedades, $telefono, $correoPaciente, $emergNombre, $emergTel, $caseId]);
+        $stmt = $db->prepare("INSERT INTO pacientes (nombre, sexo, edad, peso, altura, padecimiento, enfermedades, id_caso) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$nombre, $sexo, $edad, $peso, $altura, $padecimiento, $enfermedades, $caseId]);
         $pacienteId = $db->lastInsertId();
 
         if ($signos) {

@@ -32,7 +32,7 @@ $(document).ready(function () {
         try {
             var parsed = JSON.parse(val);
             if (Array.isArray(parsed)) return parsed;
-        } catch (e) {}
+        } catch (e) { }
         return val.trim() ? [val.trim()] : [];
     }
 
@@ -76,7 +76,6 @@ $(document).ready(function () {
         var $content = $('#detalleContent');
         var html = '';
 
-        // Info del caso
         html += '<div class="detalle-section">';
         html += '<div class="detalle-section-title">Informaci&oacute;n del Caso</div>';
         html += '<div class="detalle-grid">';
@@ -90,7 +89,6 @@ $(document).ready(function () {
         html += '<div class="detalle-item"><div class="detalle-label">Visibilidad</div><div class="detalle-value">' + (caso.visibilidad == 1 ? 'Visible' : 'Oculto') + '</div></div>';
         html += '</div></div>';
 
-        // Paciente
         html += '<div class="detalle-section">';
         html += '<div class="detalle-section-title">Datos del Paciente <button class="btn-edit-section" id="btnEditPaciente">Editar</button></div>';
         if (paciente) {
@@ -107,7 +105,6 @@ $(document).ready(function () {
             }
             html += '</div>';
 
-            // Padecimientos
             var padecs = parsePadecimientos(paciente.padecimiento || '');
             if (padecs.length > 0) {
                 html += '<div style="margin-top:12px;"><div class="detalle-label" style="margin-bottom:6px;">PADECIMIENTOS</div>';
@@ -121,28 +118,11 @@ $(document).ready(function () {
             if (paciente.enfermedades) {
                 html += '<div class="detalle-grid" style="margin-top:12px;"><div class="detalle-item" style="grid-column:1/-1;"><div class="detalle-label">Antecedentes Personales</div><div class="detalle-value">' + escapeHtml(paciente.enfermedades) + '</div></div></div>';
             }
-
-            // Contacto
-            if (paciente.telefono || paciente.correo_paciente || paciente.contacto_emergencia_nombre) {
-                html += '<div class="detalle-grid" style="margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0;">';
-                html += '<div class="detalle-item" style="grid-column:1/-1;"><div class="detalle-label" style="color:#2f50ff;font-size:0.82rem;margin-bottom:4px;">CONTACTO</div></div>';
-                if (paciente.telefono) {
-                    html += '<div class="detalle-item"><div class="detalle-label">Tel&eacute;fono</div><div class="detalle-value">' + escapeHtml(paciente.telefono) + '</div></div>';
-                }
-                if (paciente.correo_paciente) {
-                    html += '<div class="detalle-item"><div class="detalle-label">Correo</div><div class="detalle-value">' + escapeHtml(paciente.correo_paciente) + '</div></div>';
-                }
-                if (paciente.contacto_emergencia_nombre) {
-                    html += '<div class="detalle-item"><div class="detalle-label">Emergencia</div><div class="detalle-value">' + escapeHtml(paciente.contacto_emergencia_nombre) + (paciente.contacto_emergencia_telefono ? ' - ' + escapeHtml(paciente.contacto_emergencia_telefono) : '') + '</div></div>';
-                }
-                html += '</div>';
-            }
         } else {
             html += '<div style="color:#aaa;text-align:center;padding:20px;">Sin datos del paciente</div>';
         }
         html += '</div>';
 
-        // Signos vitales
         if (signos) {
             html += '<div class="detalle-section">';
             html += '<div class="detalle-section-title">Signos Vitales</div>';
@@ -157,7 +137,6 @@ $(document).ready(function () {
             html += '</div></div>';
         }
 
-        // Archivos
         if (archivos && archivos.length > 0) {
             html += '<div class="detalle-section">';
             html += '<div class="detalle-section-title">Estudios</div>';
@@ -171,7 +150,6 @@ $(document).ready(function () {
             html += '</div></div>';
         }
 
-        // Videos
         if (videos && videos.length > 0) {
             html += '<div class="detalle-section">';
             html += '<div class="detalle-section-title">Videos</div>';
@@ -185,7 +163,6 @@ $(document).ready(function () {
             html += '</div></div>';
         }
 
-        // Cuestionario
         if (preguntas && preguntas.length > 0) {
             html += '<div class="detalle-section">';
             html += '<div class="detalle-section-title">Cuestionario (' + preguntas.length + ' pregunta(s))</div>';
@@ -200,7 +177,6 @@ $(document).ready(function () {
 
         $content.html(html);
 
-        // Edit paciente
         $('#btnEditPaciente').on('click', function () {
             openPacienteModal(paciente, signos, caso.notas_clinicas || '', caso.motivo_consulta || '');
         });
@@ -216,10 +192,6 @@ $(document).ready(function () {
             $('#pPeso').val(paciente.peso || '');
             $('#pAltura').val(paciente.altura || '');
             $('#pEnfermedades').val(paciente.enfermedades || '');
-            $('#pTel').val(paciente.telefono || '');
-            $('#pCorreo').val(paciente.correo_paciente || '');
-            $('#pEmergNombre').val(paciente.contacto_emergencia_nombre || '');
-            $('#pEmergTel').val(paciente.contacto_emergencia_telefono || '');
             padecimientosListDetalle = parsePadecimientos(paciente.padecimiento || '');
             renderPadecimientosListDetalle();
             calcularIMCDetalle();
@@ -231,10 +203,6 @@ $(document).ready(function () {
             $('#pAltura').val('');
             $('#pPadecimientoInput').val('');
             $('#pEnfermedades').val('');
-            $('#pTel').val('');
-            $('#pCorreo').val('');
-            $('#pEmergNombre').val('');
-            $('#pEmergTel').val('');
             $('#pIMC').val('');
             padecimientosListDetalle = [];
             renderPadecimientosListDetalle();
@@ -292,11 +260,7 @@ $(document).ready(function () {
                 peso: parseFloat($('#pPeso').val()) || 0,
                 altura: parseFloat($('#pAltura').val()) || 0,
                 padecimiento: JSON.stringify(padecimientosListDetalle),
-                enfermedades: $('#pEnfermedades').val().trim(),
-                telefono: $('#pTel').val().trim(),
-                correo_paciente: $('#pCorreo').val().trim(),
-                contacto_emergencia_nombre: $('#pEmergNombre').val().trim(),
-                contacto_emergencia_telefono: $('#pEmergTel').val().trim()
+                enfermedades: $('#pEnfermedades').val().trim()
             },
             signos: {
                 FR: parseInt($('#sFR').val()) || 0,

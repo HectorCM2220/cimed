@@ -9,7 +9,6 @@ $(document).ready(function () {
     var currentArchivos = [];
     var currentVideos = [];
 
-    // Navegación entre vistas
     $('.side-nav-item[data-view]').on('click', function (e) {
         e.preventDefault();
         var view = $(this).data('view');
@@ -63,7 +62,6 @@ $(document).ready(function () {
     function renderCasoView() {
         var html = '';
 
-        // Información del Caso
         html += '<div class="detalle-section">';
         html += '<div class="detalle-section-title">Información del Caso</div>';
         html += '<div class="detalle-grid">';
@@ -72,7 +70,6 @@ $(document).ready(function () {
         html += '<div class="detalle-item" style="grid-column:1/-1;"><div class="detalle-label">Descripción</div><div class="detalle-value">' + escapeHtml(currentCaso.descripcion || '--') + '</div></div>';
         html += '</div></div>';
 
-        // Notas Clínicas del Doctor
         if (currentCaso.notas_clinicas) {
             html += '<div class="detalle-section">';
             html += '<div class="detalle-section-title">Notas Clínicas del Doctor</div>';
@@ -80,7 +77,6 @@ $(document).ready(function () {
             html += '</div>';
         }
 
-        // Datos del Paciente
         if (currentPaciente) {
             html += '<div class="detalle-section">';
             html += '<div class="detalle-section-title">Datos del Paciente</div>';
@@ -97,7 +93,6 @@ $(document).ready(function () {
             }
             html += '</div></div>';
 
-            // Padecimientos
             if (currentPaciente.padecimiento) {
                 try {
                     var padecs = JSON.parse(currentPaciente.padecimiento);
@@ -120,37 +115,14 @@ $(document).ready(function () {
                 }
             }
 
-            // Antecedentes Personales
             if (currentPaciente.enfermedades) {
                 html += '<div class="detalle-section">';
                 html += '<div class="detalle-section-title">Antecedentes Personales</div>';
                 html += '<div class="detalle-value" style="line-height:1.6; white-space: pre-wrap;">' + escapeHtml(currentPaciente.enfermedades) + '</div>';
                 html += '</div>';
             }
-
-            // Contacto
-            if (currentPaciente.telefono || currentPaciente.correo_paciente || currentPaciente.contacto_emergencia_nombre) {
-                html += '<div class="detalle-section">';
-                html += '<div class="detalle-section-title">Contacto</div>';
-                html += '<div class="detalle-grid">';
-                if (currentPaciente.telefono) {
-                    html += '<div class="detalle-item"><div class="detalle-label">Teléfono</div><div class="detalle-value">' + escapeHtml(currentPaciente.telefono) + '</div></div>';
-                }
-                if (currentPaciente.correo_paciente) {
-                    html += '<div class="detalle-item"><div class="detalle-label">Correo</div><div class="detalle-value">' + escapeHtml(currentPaciente.correo_paciente) + '</div></div>';
-                }
-                if (currentPaciente.contacto_emergencia_nombre) {
-                    var emerg = currentPaciente.contacto_emergencia_nombre;
-                    if (currentPaciente.contacto_emergencia_telefono) {
-                        emerg += ' - ' + currentPaciente.contacto_emergencia_telefono;
-                    }
-                    html += '<div class="detalle-item"><div class="detalle-label">Emergencia</div><div class="detalle-value">' + escapeHtml(emerg) + '</div></div>';
-                }
-                html += '</div></div>';
-            }
         }
 
-        // Signos Vitales
         if (currentSignos) {
             html += '<div class="detalle-section">';
             html += '<div class="detalle-section-title">Signos Vitales</div>';
@@ -194,7 +166,6 @@ $(document).ready(function () {
         });
     }
 
-    // Zoom de imagen
     var zoomLevel = 1;
     var panX = 0;
     var panY = 0;
@@ -442,7 +413,6 @@ $(document).ready(function () {
     function renderDatosView() {
         var html = '';
 
-        // Información Personal
         html += '<div class="data-section">';
         html += '<div class="data-section-title">Información Personal</div>';
         if (currentPaciente) {
@@ -461,7 +431,6 @@ $(document).ready(function () {
         }
         html += '</div>';
 
-        // Consulta
         html += '<div class="data-section">';
         html += '<div class="data-section-title">Consulta</div>';
         if (currentCaso) {
@@ -470,7 +439,6 @@ $(document).ready(function () {
         }
         html += '</div>';
 
-        // Padecimientos
         if (currentPaciente && currentPaciente.padecimiento) {
             try {
                 var padecs = JSON.parse(currentPaciente.padecimiento);
@@ -480,10 +448,9 @@ $(document).ready(function () {
                     html += '<div class="data-value" style="padding:8px 0;">' + padecs.join(', ') + '</div>';
                     html += '</div>';
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
 
-        // Antecedentes
         if (currentPaciente && currentPaciente.enfermedades) {
             html += '<div class="data-section">';
             html += '<div class="data-section-title">Antecedentes Personales</div>';
@@ -491,27 +458,6 @@ $(document).ready(function () {
             html += '</div>';
         }
 
-        // Contacto
-        if (currentPaciente && (currentPaciente.telefono || currentPaciente.correo_paciente || currentPaciente.contacto_emergencia_nombre)) {
-            html += '<div class="data-section">';
-            html += '<div class="data-section-title">Contacto</div>';
-            if (currentPaciente.telefono) {
-                html += '<div class="data-row"><span class="data-label">Teléfono</span><span class="data-value">' + escapeHtml(currentPaciente.telefono) + '</span></div>';
-            }
-            if (currentPaciente.correo_paciente) {
-                html += '<div class="data-row"><span class="data-label">Correo</span><span class="data-value">' + escapeHtml(currentPaciente.correo_paciente) + '</span></div>';
-            }
-            if (currentPaciente.contacto_emergencia_nombre) {
-                var emerg = currentPaciente.contacto_emergencia_nombre;
-                if (currentPaciente.contacto_emergencia_telefono) {
-                    emerg += ' - ' + currentPaciente.contacto_emergencia_telefono;
-                }
-                html += '<div class="data-row"><span class="data-label">Emergencia</span><span class="data-value">' + escapeHtml(emerg) + '</span></div>';
-            }
-            html += '</div>';
-        }
-
-        // Notas Clínicas
         if (currentCaso && currentCaso.notas_clinicas) {
             html += '<div class="data-section">';
             html += '<div class="data-section-title">Notas Clínicas</div>';

@@ -48,9 +48,7 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
             </div>
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
-            <!-- Top Bar -->
             <header class="top-bar">
                 <button class="btn-open-panel" id="btnOpenPanel"><svg width="20" height="16" viewBox="0 0 20 16" fill="none"><rect y="0" width="20" height="2" rx="1" fill="currentColor"/><rect y="7" width="20" height="2" rx="1" fill="currentColor"/><rect y="14" width="20" height="2" rx="1" fill="currentColor"/></svg></button>
                 <button class="btn-back" id="btnBack" style="display:none;">
@@ -67,14 +65,11 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                 </div>
             </header>
 
-            <!-- Content Area -->
             <div class="content-area" id="contentArea">
-                <!-- Se llena dinámicamente -->
             </div>
         </main>
     </div>
 
-    <!-- Modal: Crear/Editar Carpeta -->
     <div class="modal-overlay" id="modalFolder">
         <div class="modal-box">
             <div class="modal-header">
@@ -99,7 +94,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
         </div>
     </div>
 
-    <!-- Modal: Crear/Editar Caso -->
     <div class="modal-overlay" id="modalCase">
         <div class="modal-box modal-box-xl">
             <div class="modal-header">
@@ -108,7 +102,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
             </div>
             <div class="modal-body">
 
-                <!-- Sección: Datos del caso -->
                 <div class="case-section">
                     <h4 class="case-section-title">Datos del Caso</h4>
                     <div class="form-group">
@@ -129,7 +122,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                     </div>
                 </div>
 
-                <!-- Sección: Datos del paciente -->
                 <div class="case-section">
                     <h4 class="case-section-title">Datos del Paciente</h4>
                     <div class="form-row">
@@ -180,7 +172,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                         </div>
                     </div>
 
-                    <!-- Padecimientos (lista dinámica) -->
                     <div class="form-group">
                         <label class="form-label-custom">Padecimientos</label>
                         <div class="padecimiento-input-row">
@@ -199,45 +190,10 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                     </div>
                 </div>
 
-                <!-- Sección: Datos de contacto -->
-                <div class="case-section">
-                    <h4 class="case-section-title">Datos de Contacto del Paciente</h4>
-                    <div class="form-row">
-                        <div class="form-col form-col-6">
-                            <div class="form-group">
-                                <label class="form-label-custom">Teléfono del paciente</label>
-                                <input type="tel" id="casePacTel" class="form-control-custom" placeholder="Teléfono" />
-                            </div>
-                        </div>
-                        <div class="form-col form-col-6">
-                            <div class="form-group">
-                                <label class="form-label-custom">Correo del paciente</label>
-                                <input type="email" id="casePacCorreo" class="form-control-custom" placeholder="correo@ejemplo.com" />
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-col form-col-6">
-                            <div class="form-group">
-                                <label class="form-label-custom">Contacto de emergencia (nombre)</label>
-                                <input type="text" id="casePacEmergNombre" class="form-control-custom" placeholder="Nombre del contacto" />
-                            </div>
-                        </div>
-                        <div class="form-col form-col-6">
-                            <div class="form-group">
-                                <label class="form-label-custom">Contacto de emergencia (teléfono)</label>
-                                <input type="tel" id="casePacEmergTel" class="form-control-custom" placeholder="Teléfono" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sección: Signos Vitales (Panel en tiempo real CIMED) -->
                 <div class="case-section">
                     <?php include __DIR__ . '/components/vitals_controls.php'; ?>
                 </div>
 
-                <!-- Sección: Notas clínicas -->
                 <div class="case-section">
                     <h4 class="case-section-title">Notas Clínicas del Doctor</h4>
                     <div class="form-group">
@@ -246,7 +202,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                     </div>
                 </div>
 
-                <!-- Sección: Estudios Médicos (Imágenes) -->
                 <div class="case-section">
                     <h4 class="case-section-title">Estudios Médicos (Imágenes)</h4>
                     <div class="form-group">
@@ -256,7 +211,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                     </div>
                 </div>
 
-                <!-- Sección: Maniobras (Videos) -->
                 <div class="case-section">
                     <h4 class="case-section-title">Maniobras (Videos)</h4>
                     <div class="form-group">
@@ -275,7 +229,6 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
         </div>
     </div>
 
-    <!-- Modal: Confirmar Eliminación -->
     <div class="modal-overlay" id="modalDelete">
         <div class="modal-box modal-box-sm">
             <div class="modal-header">
